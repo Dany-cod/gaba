@@ -1,0 +1,411 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gaba</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.bunny.net">
+    <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700&display=swap" rel="stylesheet" />
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+    <style>
+    :root {
+        --primary-color: #1a365d;
+        --secondary-color: #2d3748;
+            --accent-color: #1f6feb;
+        --light-bg: #ffffff;
+        --text-primary: #1a202c;
+        --text-secondary: #4a5568;
+        --border-color: #e2e8f0;
+        --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+        --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        --shadow-3d: 0 4px 8px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+            background: linear-gradient(180deg, #f7f8fb 0%, #ffffff 100%);
+        min-height: 100vh;
+        margin: 0;
+        color: var(--text-primary);
+        line-height: 1.6;
+    }
+
+    .hero-section {
+            min-height: 55vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem 1rem;
+        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    }
+
+    .hero-container {
+            max-width: 1100px;
+        width: 100%;
+    }
+
+    .hero-content {
+        text-align: center;
+        margin-bottom: 4rem;
+    }
+
+    .company-title {
+            font-size: 1.6rem;
+        font-weight: 700;
+        color: var(--primary-color);
+        margin-bottom: 1rem;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+    }
+
+    .hero-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.6rem;
+        line-height: 1.6;
+        font-weight: 400;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        align-items: center;
+        margin-bottom: 4rem;
+    }
+
+    .hero-left {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .hero-right {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .action-buttons {
+        display: flex;
+        flex-direction: column;
+            gap: 0.5rem;
+    }
+
+    .btn-3d {
+            background: transparent;
+            border: 1px solid rgba(15,23,42,0.06);
+        color: var(--primary-color);
+            padding: 0.5rem 0.85rem;
+        border-radius: 8px;
+            font-weight: 700;
+        font-size: 0.9rem;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 20px rgba(31,111,235,0.08);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .btn-3d::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(49, 130, 206, 0.1), transparent);
+        transition: left 0.5s ease;
+        z-index: 1;
+    }
+
+    .btn-3d:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-lg);
+        border-color: var(--accent-color);
+        color: var(--accent-color);
+    }
+
+    .btn-3d:hover::before {
+        left: 100%;
+    }
+
+    .btn-3d-primary {
+            background: linear-gradient(90deg, var(--accent-color), #1c5bd8);
+        border: none;
+        color: white;
+            box-shadow: 0 8px 20px rgba(31,111,235,0.08);
+    }
+
+    .btn-3d-primary:hover {
+        background: linear-gradient(135deg, #2c5282, var(--accent-color));
+        color: white;
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-xl);
+    }
+
+    .btn-3d span {
+        position: relative;
+        z-index: 2;
+    }
+
+    .stats-section {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 0.75rem;
+    }
+
+    .stat-card-3d {
+        background: var(--light-bg);
+            padding: 0.6rem 0.6rem;
+        border-radius: 10px;
+        box-shadow: none;
+            border: 1px solid rgba(15,23,42,0.06);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .stat-card-3d::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, var(--accent-color), #63b3ed);
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .stat-card-3d:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-xl);
+    }
+
+    .stat-card-3d:hover::before {
+        opacity: 1;
+    }
+
+    .stat-icon-3d {
+            width: 36px;
+            height: 36px;
+        background: linear-gradient(135deg, var(--accent-color), #63b3ed);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        color: white;
+        font-size: 2rem;
+        box-shadow: var(--shadow-md);
+    }
+
+    .stat-number {
+            font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--primary-color);
+        margin-bottom: 0.5rem;
+        line-height: 1;
+    }
+
+    .stat-label {
+        color: var(--text-secondary);
+        font-weight: 600;
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .hero-footer {
+        text-align: center;
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .hero-footer-text {
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+        margin-bottom: 0.5rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+        .hero-grid {
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+
+        .company-title {
+            font-size: 3rem;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .company-title {
+            font-size: 2.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+        }
+
+        .action-buttons {
+            gap: 1rem;
+        }
+
+        .btn-3d {
+            padding: 1rem 2rem;
+            font-size: 1rem;
+        }
+
+        .stats-section {
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        .stat-card-3d {
+            padding: 2rem 1.5rem;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+        }
+
+        .hero-section {
+            padding: 1rem;
+        }
+
+        .hero-grid {
+            gap: 2rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .company-title {
+            font-size: 2rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+        }
+
+        .btn-3d {
+            padding: 0.875rem 1.5rem;
+            font-size: 0.95rem;
+        }
+    }
+    </style>
+</head>
+<body>
+    <section class="hero-section">
+        <div class="hero-container">
+            <!-- Contenido principal renovado -->
+            <div class="hero-content">
+                <h1 class="company-title">GABA LTDA</h1>
+                <p class="hero-subtitle">Soluciones integradas para la operación, finanzas y recursos humanos — todo en una sola plataforma.</p>
+            </div>
+
+            <div class="hero-grid">
+                <!-- Izquierda: Texto, CTA y resumen funcional -->
+                <div class="hero-left">
+                    <div class="mb-3">
+                        <p class="lead text-muted">Gestiona inventarios, ventas y nómina desde una interfaz única diseñada para eficiencia y cumplimiento.</p>
+                    </div>
+
+                    <div class="action-buttons">
+                                                <a href="http://127.0.0.1:8000/login" class="btn-3d btn-3d-primary">
+                            <i class="bi bi-box-arrow-in-right"></i>
+                            <span>Iniciar Sesión</span>
+                        </a>
+                                                                    </div>
+
+                    <div class="mt-4">
+                        <ul class="list-unstyled mb-0">
+                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Contabilidad y reportes automáticos</li>
+                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Control de inventario en tiempo real</li>
+                            <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i> Nómina y asistencia integradas</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Derecha: Card visual y features -->
+                <div class="hero-right">
+                    <div class="stat-card-3d">
+                        <div style="display:flex;align-items:center;gap:1rem;">
+                            <div style="flex:0 0 88px;">
+                                <div class="stat-icon-3d" style="width:88px;height:88px;border-radius:14px;font-size:2.1rem;">
+                                    <i class="bi bi-stack"></i>
+                                </div>
+                            </div>
+                            <div style="flex:1;">
+                                <h3 style="margin:0;font-size:1.25rem;color:var(--primary-color);">Panel ejecutivo</h3>
+                                <p class="mb-0 text-muted">Visualiza KPIs en tiempo real y toma decisiones con datos confiables.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stats-section mt-3">
+                        <div class="stat-card-3d">
+                            <div class="stat-icon-3d">
+                                <i class="bi bi-box-seam"></i>
+                            </div>
+                            <div class="stat-number">Inventarios</div>
+                            <div class="stat-label">Control completo</div>
+                        </div>
+                        <div class="stat-card-3d">
+                            <div class="stat-icon-3d">
+                                <i class="bi bi-cash-stack"></i>
+                            </div>
+                            <div class="stat-number">Facturación</div>
+                            <div class="stat-label">Con integración contable</div>
+                        </div>
+                        <div class="stat-card-3d">
+                            <div class="stat-icon-3d">
+                                <i class="bi bi-people-fill"></i>
+                            </div>
+                            <div class="stat-number">RH</div>
+                            <div class="stat-label">Nómina y asistencias</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonio / Footer -->
+            <div class="hero-footer mt-5">
+                <div class="mb-3">
+                    <strong class="text-muted">“GABA nos permitió reducir tiempos administrativos y centralizar toda la gestión.”</strong>
+                </div>
+                <p class="hero-footer-text">¿Quieres ver cómo funciona? Solicita una demo y nuestro equipo te mostrará una implementación en vivo.</p>
+                <p class="hero-footer-text mb-0">© 2025 GABA LTDA. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
